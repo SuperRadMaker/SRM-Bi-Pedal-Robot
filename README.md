@@ -15,6 +15,7 @@ https://superradmaker.com/tutorials/bipedal-robot/
 | [`firmware/`](firmware/) | PlatformIO project for the ESP32-S3. Servo driver with speed limits and joint guards, calibration kept in flash, IMU, two gaits with gyro heading hold, serial command interface. Its [README](firmware/README.md) is the full flashing and calibration guide. |
 | [`stl/`](stl/) | Every printed part, already in print orientation. |
 | [`step/`](step/) | The same parts as STEP files for any CAD program, plus the full assembly and the SG90 model used to fit them. |
+| [`panel/`](panel/) | **Biped Suite**, the desktop panel: calibrate the servos and the IMU, level the stance, pose, record, export a MuJoCo sim of your robot, and walk it over USB or WiFi. Its [README](panel/README.md) has the WiFi setup. |
 | [`cad/`](cad/) | The parametric CAD in Python ([build123d](https://github.com/gumyr/build123d)). Every part comes from the numbers in `params.py`; change one, run `cad/build.py`, and every STL and STEP file is rebuilt and fit-checked. See its [README](cad/README.md). |
 | [`images/`](images/) | Renders of the assembly, the print plate and the details. |
 
@@ -78,13 +79,30 @@ tutorial covers the power wiring and the pins to stay away from on the S3.
 1. Install [VS Code](https://code.visualstudio.com/) with the PlatformIO extension, or the `pio` command line.
 2. Open the `firmware/` folder and upload the `suite` environment over the board's native USB port:
    `pio run -e suite -t upload`
-3. Open a serial monitor at 115200 baud and type `help`.
+3. Open a serial monitor at 115200 baud and type `help`, or start the panel: `python panel/biped_suite.py`.
 4. **Calibrate before trusting any movement.** The trims compiled in come from the original robot and won't fit
-   yours: run `unok`, zero the trims and follow the calibration steps in [`firmware/README.md`](firmware/README.md).
+   yours: run `unok`, zero the trims and follow the calibration steps in [`firmware/README.md`](firmware/README.md),
+   or work through the panel's pages in order.
 
 Lift the robot off the table the first time you power the servos.
 
+## Put your robot on WiFi
+
+The robot walks better without a USB cable tugging on it, so it can join your WiFi. You need USB once, to give it
+your network:
+
+- **With the panel:** on the Board page press **Set up WiFi...**, type your network's name and password, then unplug
+  the cable. The panel carries on over WiFi. Step by step: [panel/README.md](panel/README.md#put-your-robot-on-wifi).
+- **With a serial monitor:** turn the name and password into hex and send `wifi set <name hex> <password hex>`.
+  Step by step: [firmware/README.md](firmware/README.md#using-wifi).
+
+It has to be a **2.4 GHz** network (the ESP32-S3 has no 5 GHz). The board keeps the network in its own flash and
+rejoins at every power-up; `wifi forget` (or the panel's **Forget WiFi**) erases it. There's no login on the robot's
+port, so use a network you trust.
+
+![The Biped Suite panel](images/panel_walk.png)
+
 ## License
 
-Everything in this repository (the firmware, the CAD source, the STL and STEP models and the images) is open source under the
+Everything in this repository (the firmware, the panel, the CAD source, the STL and STEP models and the images) is open source under the
 [MIT License](LICENSE). Build it, change it and share it, commercially or not; just keep the license notice with it.

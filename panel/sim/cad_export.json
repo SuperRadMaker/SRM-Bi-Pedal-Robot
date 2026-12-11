@@ -1,0 +1,697 @@
+{
+ "units": "m, kg, kg m^2; robot frame X forward, Y left, Z up, floor Z = 0",
+ "source": "cad (the repository's cad/ folder)",
+ "bodies": {
+  "body": {
+   "mass_kg": 0.138305,
+   "frame_origin_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "com_m": [
+    -0.001896,
+    -0.000694,
+    0.094506
+   ],
+   "com_robot_m": [
+    -0.001896,
+    -0.000694,
+    0.094506
+   ],
+   "inertia_kgm2": [
+    7.3593252e-05,
+    7.1415039e-05,
+    9.8202466e-05,
+    5.72035e-07,
+    -2.481426e-06,
+    3.39351e-07
+   ],
+   "parts": [
+    {
+     "name": "deck",
+     "mesh": "deck.stl",
+     "rgb": [
+      0.8,
+      0.81,
+      0.83
+     ]
+    },
+    {
+     "name": "riser_post_1",
+     "mesh": "riser_post_1.stl",
+     "rgb": [
+      0.55,
+      0.22,
+      0.6
+     ]
+    },
+    {
+     "name": "riser_post_2",
+     "mesh": "riser_post_2.stl",
+     "rgb": [
+      0.55,
+      0.22,
+      0.6
+     ]
+    },
+    {
+     "name": "riser_post_3",
+     "mesh": "riser_post_3.stl",
+     "rgb": [
+      0.55,
+      0.22,
+      0.6
+     ]
+    },
+    {
+     "name": "riser_post_4",
+     "mesh": "riser_post_4.stl",
+     "rgb": [
+      0.55,
+      0.22,
+      0.6
+     ]
+    },
+    {
+     "name": "riser_tray",
+     "mesh": "riser_tray.stl",
+     "rgb": [
+      0.55,
+      0.22,
+      0.6
+     ]
+    },
+    {
+     "name": "riser_screws",
+     "mesh": "riser_screws.stl",
+     "rgb": [
+      0.3,
+      0.31,
+      0.33
+     ]
+    },
+    {
+     "name": "battery_frame",
+     "mesh": "battery_frame.stl",
+     "rgb": [
+      0.55,
+      0.22,
+      0.6
+     ]
+    },
+    {
+     "name": "protoboard",
+     "mesh": "protoboard.stl",
+     "rgb": [
+      0.02,
+      0.22,
+      0.1
+     ]
+    },
+    {
+     "name": "mpu",
+     "mesh": "mpu.stl",
+     "rgb": [
+      0.05,
+      0.2,
+      0.7
+     ]
+    },
+    {
+     "name": "servo_header",
+     "mesh": "servo_header.stl",
+     "rgb": [
+      0.08,
+      0.08,
+      0.1
+     ]
+    },
+    {
+     "name": "capacitor",
+     "mesh": "capacitor.stl",
+     "rgb": [
+      0.08,
+      0.08,
+      0.1
+     ]
+    },
+    {
+     "name": "battery",
+     "mesh": "battery.stl",
+     "rgb": [
+      0.42,
+      0.44,
+      0.48
+     ]
+    },
+    {
+     "name": "esp32",
+     "mesh": "esp32.stl",
+     "rgb": [
+      0.05,
+      0.35,
+      0.18
+     ]
+    },
+    {
+     "name": "boost",
+     "mesh": "boost.stl",
+     "rgb": [
+      0.08,
+      0.08,
+      0.1
+     ]
+    },
+    {
+     "name": "L_hip_bracket",
+     "mesh": "L_hip_bracket.stl",
+     "rgb": [
+      0.62,
+      0.64,
+      0.67
+     ]
+    },
+    {
+     "name": "L_hip_servo",
+     "mesh": "L_hip_servo.stl",
+     "rgb": [
+      0.05,
+      0.2,
+      0.7
+     ]
+    },
+    {
+     "name": "R_hip_bracket",
+     "mesh": "R_hip_bracket.stl",
+     "rgb": [
+      0.62,
+      0.64,
+      0.67
+     ]
+    },
+    {
+     "name": "R_hip_servo",
+     "mesh": "R_hip_servo.stl",
+     "rgb": [
+      0.05,
+      0.2,
+      0.7
+     ]
+    }
+   ],
+   "box_m": {
+    "centre": [
+     0.0,
+     0.0,
+     0.09635
+    ],
+    "half": [
+     0.04,
+     0.046,
+     0.02915
+    ]
+   }
+  },
+  "L_thigh": {
+   "mass_kg": 0.005173,
+   "frame_origin_m": [
+    0.0,
+    0.0115,
+    0.076
+   ],
+   "com_m": [
+    0.0,
+    0.011877,
+    -0.02
+   ],
+   "com_robot_m": [
+    0.0,
+    0.023377,
+    0.056
+   ],
+   "inertia_kgm2": [
+    2.208908e-06,
+    7.28685e-07,
+    1.638578e-06,
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "parts": [
+    {
+     "name": "L_thigh",
+     "mesh": "L_thigh.stl",
+     "rgb": [
+      0.9,
+      0.38,
+      0.05
+     ]
+    },
+    {
+     "name": "L_hip_horn",
+     "mesh": "L_hip_horn.stl",
+     "rgb": [
+      0.05,
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "name": "L_hip_horn_screws",
+     "mesh": "L_hip_horn_screws.stl",
+     "rgb": [
+      0.3,
+      0.31,
+      0.33
+     ]
+    },
+    {
+     "name": "L_knee_horn",
+     "mesh": "L_knee_horn.stl",
+     "rgb": [
+      0.05,
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "name": "L_knee_horn_screws",
+     "mesh": "L_knee_horn_screws.stl",
+     "rgb": [
+      0.3,
+      0.31,
+      0.33
+     ]
+    }
+   ],
+   "box_m": {
+    "centre": [
+     0.0,
+     0.0132,
+     -0.02
+    ],
+    "half": [
+     0.0065,
+     0.0217,
+     0.0265
+    ]
+   }
+  },
+  "L_shin": {
+   "mass_kg": 0.025707,
+   "frame_origin_m": [
+    0.0,
+    0.0115,
+    0.036
+   ],
+   "com_m": [
+    0.002861,
+    0.009688,
+    -0.007758
+   ],
+   "com_robot_m": [
+    0.002861,
+    0.021188,
+    0.028242
+   ],
+   "inertia_kgm2": [
+    3.30132e-06,
+    3.802777e-06,
+    3.578634e-06,
+    -5.6734e-08,
+    -3.67948e-07,
+    -3.78587e-07
+   ],
+   "parts": [
+    {
+     "name": "L_shin",
+     "mesh": "L_shin.stl",
+     "rgb": [
+      0.62,
+      0.64,
+      0.67
+     ]
+    },
+    {
+     "name": "L_knee_servo",
+     "mesh": "L_knee_servo.stl",
+     "rgb": [
+      0.05,
+      0.2,
+      0.7
+     ]
+    },
+    {
+     "name": "L_ankle_servo",
+     "mesh": "L_ankle_servo.stl",
+     "rgb": [
+      0.05,
+      0.2,
+      0.7
+     ]
+    }
+   ],
+   "box_m": {
+    "centre": [
+     0.00315,
+     0.00925,
+     -0.0075
+    ],
+    "half": [
+     0.01935,
+     0.01775,
+     0.0163
+    ]
+   }
+  },
+  "L_foot": {
+   "mass_kg": 0.011257,
+   "frame_origin_m": [
+    0.0,
+    0.0148,
+    0.021
+   ],
+   "com_m": [
+    0.000306,
+    0.007979,
+    -0.017456
+   ],
+   "com_robot_m": [
+    0.000306,
+    0.022779,
+    0.003544
+   ],
+   "inertia_kgm2": [
+    1.789031e-06,
+    6.348156e-06,
+    7.494199e-06,
+    2.7508e-08,
+    -7.0793e-08,
+    1.83589e-07
+   ],
+   "parts": [
+    {
+     "name": "L_foot",
+     "mesh": "L_foot.stl",
+     "rgb": [
+      0.9,
+      0.38,
+      0.05
+     ]
+    },
+    {
+     "name": "L_ankle_horn",
+     "mesh": "L_ankle_horn.stl",
+     "rgb": [
+      0.05,
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "name": "L_ankle_horn_screws",
+     "mesh": "L_ankle_horn_screws.stl",
+     "rgb": [
+      0.3,
+      0.31,
+      0.33
+     ]
+    }
+   ],
+   "box_m": {
+    "centre": [
+     0.0,
+     0.0097,
+     -0.007
+    ],
+    "half": [
+     0.04,
+     0.0205,
+     0.014
+    ]
+   },
+   "sole_m": {
+    "centre": [
+     0.0,
+     0.0097,
+     -0.0195
+    ],
+    "half": [
+     0.04,
+     0.0205,
+     0.0015
+    ],
+    "corner_radius_m": 0.006
+   }
+  },
+  "R_thigh": {
+   "mass_kg": 0.005173,
+   "frame_origin_m": [
+    0.0,
+    -0.0115,
+    0.076
+   ],
+   "com_m": [
+    0.0,
+    -0.011877,
+    -0.02
+   ],
+   "com_robot_m": [
+    0.0,
+    -0.023377,
+    0.056
+   ],
+   "inertia_kgm2": [
+    2.208908e-06,
+    7.28685e-07,
+    1.638578e-06,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parts": [
+    {
+     "name": "R_thigh",
+     "mesh": "R_thigh.stl",
+     "rgb": [
+      0.9,
+      0.38,
+      0.05
+     ]
+    },
+    {
+     "name": "R_hip_horn",
+     "mesh": "R_hip_horn.stl",
+     "rgb": [
+      0.05,
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "name": "R_hip_horn_screws",
+     "mesh": "R_hip_horn_screws.stl",
+     "rgb": [
+      0.3,
+      0.31,
+      0.33
+     ]
+    },
+    {
+     "name": "R_knee_horn",
+     "mesh": "R_knee_horn.stl",
+     "rgb": [
+      0.05,
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "name": "R_knee_horn_screws",
+     "mesh": "R_knee_horn_screws.stl",
+     "rgb": [
+      0.3,
+      0.31,
+      0.33
+     ]
+    }
+   ],
+   "box_m": {
+    "centre": [
+     0.0,
+     -0.0132,
+     -0.02
+    ],
+    "half": [
+     0.0065,
+     0.0217,
+     0.0265
+    ]
+   }
+  },
+  "R_shin": {
+   "mass_kg": 0.025707,
+   "frame_origin_m": [
+    0.0,
+    -0.0115,
+    0.036
+   ],
+   "com_m": [
+    0.002861,
+    -0.009688,
+    -0.007758
+   ],
+   "com_robot_m": [
+    0.002861,
+    -0.021188,
+    0.028242
+   ],
+   "inertia_kgm2": [
+    3.30132e-06,
+    3.802777e-06,
+    3.578634e-06,
+    5.6734e-08,
+    -3.67948e-07,
+    3.78587e-07
+   ],
+   "parts": [
+    {
+     "name": "R_shin",
+     "mesh": "R_shin.stl",
+     "rgb": [
+      0.62,
+      0.64,
+      0.67
+     ]
+    },
+    {
+     "name": "R_knee_servo",
+     "mesh": "R_knee_servo.stl",
+     "rgb": [
+      0.05,
+      0.2,
+      0.7
+     ]
+    },
+    {
+     "name": "R_ankle_servo",
+     "mesh": "R_ankle_servo.stl",
+     "rgb": [
+      0.05,
+      0.2,
+      0.7
+     ]
+    }
+   ],
+   "box_m": {
+    "centre": [
+     0.00315,
+     -0.00925,
+     -0.0075
+    ],
+    "half": [
+     0.01935,
+     0.01775,
+     0.0163
+    ]
+   }
+  },
+  "R_foot": {
+   "mass_kg": 0.011257,
+   "frame_origin_m": [
+    0.0,
+    -0.0148,
+    0.021
+   ],
+   "com_m": [
+    0.000306,
+    -0.007979,
+    -0.017456
+   ],
+   "com_robot_m": [
+    0.000306,
+    -0.022779,
+    0.003544
+   ],
+   "inertia_kgm2": [
+    1.789031e-06,
+    6.348156e-06,
+    7.494199e-06,
+    -2.7508e-08,
+    -7.0793e-08,
+    -1.83589e-07
+   ],
+   "parts": [
+    {
+     "name": "R_foot",
+     "mesh": "R_foot.stl",
+     "rgb": [
+      0.9,
+      0.38,
+      0.05
+     ]
+    },
+    {
+     "name": "R_ankle_horn",
+     "mesh": "R_ankle_horn.stl",
+     "rgb": [
+      0.05,
+      0.5,
+      0.55
+     ]
+    },
+    {
+     "name": "R_ankle_horn_screws",
+     "mesh": "R_ankle_horn_screws.stl",
+     "rgb": [
+      0.3,
+      0.31,
+      0.33
+     ]
+    }
+   ],
+   "box_m": {
+    "centre": [
+     0.0,
+     -0.0097,
+     -0.007
+    ],
+    "half": [
+     0.04,
+     0.0205,
+     0.014
+    ]
+   },
+   "sole_m": {
+    "centre": [
+     0.0,
+     -0.0097,
+     -0.0195
+    ],
+    "half": [
+     0.04,
+     0.0205,
+     0.0015
+    ],
+    "corner_radius_m": 0.006
+   }
+  }
+ },
+ "imu_m": [
+  -0.003,
+  0.015,
+  0.113
+ ],
+ "total_mass_kg": 0.222577,
+ "com_m": [
+  -0.000486,
+  -0.000431,
+  0.068209
+ ],
+ "joints": {
+  "hip": "thigh turns about -Y by the hip angle (hip + swings it forward)",
+  "knee": "shin turns about +Y by the knee angle, relative to the thigh (knee + folds it back)",
+  "ankle": "foot turns about +X on the left, -X on the right (ankle + rolls the sole outward)"
+ }
+}

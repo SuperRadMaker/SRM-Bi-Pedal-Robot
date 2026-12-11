@@ -1,0 +1,11 @@
+# The panel (tested with Python 3.13)
+pyserial
+
+# The sim: the Export page's model, "Walk it in the sim first", the replays
+mujoco==3.3.7
+numpy
+
+# Optional
+matplotlib        # "Compare today's walks" (walk_report.py)
+opencv-python     # the overhead camera (overhead_track.py)
+# gymnasium       # makes sim/biped_env.py a gymnasium.Env, for training a gait

@@ -2,3 +2,9 @@ out/
 __pycache__/
 *.pyc
 .venv/
+# The panel's own files: your robot's calibration, poses, walk plans, recordings and settings
+panel/suite_state.json
+panel/biped_calibration.json
+panel/poses.json
+panel/walk_plan.json
+panel/recordings/

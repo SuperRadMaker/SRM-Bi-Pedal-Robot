@@ -342,7 +342,7 @@ void say() {
   portEXIT_CRITICAL(&mux);
   switch (state) {
     case OFF:
-      con.println("wifi: off, no network set. Set one over USB with wifi set (see the README).");
+      con.println("wifi: off, no network set. Set one over USB: wifi set, or the panel's Board page.");
       break;
     case JOINING:
       con.printf("wifi: joining \"%s\"...\n", s);
@@ -398,7 +398,7 @@ bool command(const char *line) {
     // get through. The password is never printed, not even back to the panel.
     char s[33], p[65];
     if (!unhex(a, s, sizeof s) || !unhex(b, p, sizeof p) || !s[0] || (p[0] && strlen(p) < 8)) {
-      con.println("usage: wifi set <network name in hex> <password in hex, or ->   (hex so spaces and symbols get through; a desktop panel does this for you)");
+      con.println("usage: wifi set <network name in hex> <password in hex, or ->   (hex so spaces and symbols get through; the panel's Set up WiFi does this for you)");
       memset(p, 0, sizeof p);
       return true;
     }

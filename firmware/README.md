@@ -9,8 +9,8 @@ calibration in flash, reads the lean of the body from the MPU-6050, and walks wi
   free foot.
 
 Both gaits use the gyro to hold their heading. Everything is controlled by text commands over USB
-serial (or over WiFi, see below). No PC software is needed: a serial monitor is enough. A desktop
-calibration panel exists for this robot and may be released later; this firmware speaks to it with
+serial (or over WiFi, see below). No PC software is needed: a serial monitor is enough. The desktop
+panel in [`../panel`](../panel) (Biped Suite) does all of it with buttons; this firmware speaks to it with
 extra lines starting with `@`, which a plain serial monitor never sees unless you type `ui on`.
 
 Calibration values compiled into this firmware (servo trims in `src/servos.cpp`, IMU offsets and
@@ -224,7 +224,7 @@ and the walk ends. A walk is refused while an IMU calibration or the still test 
 | `wifi` | State of the WiFi link, the network name and the address, if it has joined. |
 | `wifi set <name hex> <password hex>` | Join a 2.4 GHz network. Name and password are given as hex strings so spaces and symbols get through (see below). Use `-` as the password for an open network. The password must be at least 8 characters. Stored in flash. |
 | `wifi forget` | Forget the network and turn WiFi off. |
-| `ota arm` | Make all servos limp and let one firmware in over WiFi on TCP port 3335 for 60 seconds, then restart into it. The board prints a one-time token for this only when a panel has said `ui on`, so in practice this is for the desktop panel; flash over USB instead. Refused during a walk. |
+| `ota arm` | Make all servos limp and let one firmware in over WiFi on TCP port 3335 for 60 seconds, then restart into it. The board prints a one-time token for this only when a panel has said `ui on`, so in practice this is the Biped Suite panel's **Flash** button over WiFi; by hand, flash over USB instead. Refused during a walk. |
 | `help`, `h`, `?` | Print the command summary. |
 | `state` | Print the full `@` state report. |
 | `ui on`, `ui off` | Turn the machine-readable `@` lines on or off, for a desktop panel. `@live` lines come 25 times a second, so a person typing at a serial monitor will not want this. It switches itself off after 5 seconds without hearing from the panel (`ping`). |
@@ -235,8 +235,10 @@ a usage line.
 
 ### Using WiFi
 
-The board does not need USB once it knows a network. Over USB, convert the network name and
-password to hex and send them:
+The board does not need USB once it knows a network. The easiest way to give it one is the panel's
+**Set up WiFi...** button ([panel/README.md](../panel/README.md#put-your-robot-on-wifi)). By hand: over USB,
+convert the network name and password to hex and send them. It must be a 2.4 GHz network, and the
+password 8 to 63 characters:
 
     python -c "print('MyNetwork'.encode().hex())"
     python -c "print('MyPassword'.encode().hex())"

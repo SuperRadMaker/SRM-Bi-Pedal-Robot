@@ -1,0 +1,211 @@
+<mujoco model="sg90_biped">
+  <!-- Written by build_model.py: edit that, not this. -->
+  <!-- calibration: firmware defaults (no biped_calibration.json yet: export one from the suite's Export page) -->
+  <compiler angle="radian" meshdir="meshes" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast"/>
+  <visual>
+    <global offwidth="1280" offheight="720" azimuth="140" elevation="-15"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.6 0.6 0.6"/>
+    <quality shadowsize="4096"/>
+    <scale forcewidth="0.01" contactwidth="0.02" contactheight="0.005" framelength="0.05" framewidth="0.003"/>
+  </visual>
+  <statistic center="0 0 0.06" extent="0.25"/>
+  <default>
+    <default class="servo">
+      <joint armature="0.0001" frictionloss="0.004" damping="0"/>
+      <position kp="0.75" kv="0.06" forcerange="-0.18 0.18"/>
+    </default>
+    <default class="look"><geom type="mesh" contype="0" conaffinity="0" group="1" density="0"/></default>
+    <default class="hull"><geom type="box" contype="2" conaffinity="1" group="3" rgba="0.9 0.5 0.1 0.25" friction="1 0.02 0.0001"/></default>
+    <default class="sole"><geom type="box" contype="6" conaffinity="5" group="3" rgba="0.1 0.6 0.9 0.4" friction="1 0.02 0.0001" condim="4"/></default>
+  </default>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.16 0.18 0.21" rgb2="0.12 0.13 0.15" width="512" height="512" mark="edge" markrgb="0.25 0.27 0.3"/>
+    <material name="grid" texture="grid" texrepeat="20 20" reflectance="0.1"/>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.12 0.14 0.17" rgb2="0.04 0.05 0.06" width="512" height="512"/>
+    <material name="c0" rgba="0.8 0.81 0.83 1" specular="0.3" shininess="0.4"/>
+    <mesh name="deck" file="deck.stl" scale="0.001 0.001 0.001"/>
+    <material name="c1" rgba="0.55 0.22 0.6 1" specular="0.3" shininess="0.4"/>
+    <mesh name="riser_post_1" file="riser_post_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="riser_post_2" file="riser_post_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="riser_post_3" file="riser_post_3.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="riser_post_4" file="riser_post_4.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="riser_tray" file="riser_tray.stl" scale="0.001 0.001 0.001"/>
+    <material name="c2" rgba="0.3 0.31 0.33 1" specular="0.3" shininess="0.4"/>
+    <mesh name="riser_screws" file="riser_screws.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="battery_frame" file="battery_frame.stl" scale="0.001 0.001 0.001"/>
+    <material name="c3" rgba="0.02 0.22 0.1 1" specular="0.3" shininess="0.4"/>
+    <mesh name="protoboard" file="protoboard.stl" scale="0.001 0.001 0.001"/>
+    <material name="c4" rgba="0.05 0.2 0.7 1" specular="0.3" shininess="0.4"/>
+    <mesh name="mpu" file="mpu.stl" scale="0.001 0.001 0.001"/>
+    <material name="c5" rgba="0.08 0.08 0.1 1" specular="0.3" shininess="0.4"/>
+    <mesh name="servo_header" file="servo_header.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="capacitor" file="capacitor.stl" scale="0.001 0.001 0.001"/>
+    <material name="c6" rgba="0.42 0.44 0.48 1" specular="0.3" shininess="0.4"/>
+    <mesh name="battery" file="battery.stl" scale="0.001 0.001 0.001"/>
+    <material name="c7" rgba="0.05 0.35 0.18 1" specular="0.3" shininess="0.4"/>
+    <mesh name="esp32" file="esp32.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="boost" file="boost.stl" scale="0.001 0.001 0.001"/>
+    <material name="c8" rgba="0.62 0.64 0.67 1" specular="0.3" shininess="0.4"/>
+    <mesh name="L_hip_bracket" file="L_hip_bracket.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="L_hip_servo" file="L_hip_servo.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="R_hip_bracket" file="R_hip_bracket.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="R_hip_servo" file="R_hip_servo.stl" scale="0.001 0.001 0.001"/>
+    <material name="c9" rgba="0.9 0.38 0.05 1" specular="0.3" shininess="0.4"/>
+    <mesh name="L_thigh" file="L_thigh.stl" scale="0.001 0.001 0.001"/>
+    <material name="c10" rgba="0.05 0.5 0.55 1" specular="0.3" shininess="0.4"/>
+    <mesh name="L_hip_horn" file="L_hip_horn.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="L_hip_horn_screws" file="L_hip_horn_screws.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="L_knee_horn" file="L_knee_horn.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="L_knee_horn_screws" file="L_knee_horn_screws.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="L_shin" file="L_shin.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="L_knee_servo" file="L_knee_servo.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="L_ankle_servo" file="L_ankle_servo.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="L_foot" file="L_foot.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="L_ankle_horn" file="L_ankle_horn.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="L_ankle_horn_screws" file="L_ankle_horn_screws.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="R_thigh" file="R_thigh.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="R_hip_horn" file="R_hip_horn.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="R_hip_horn_screws" file="R_hip_horn_screws.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="R_knee_horn" file="R_knee_horn.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="R_knee_horn_screws" file="R_knee_horn_screws.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="R_shin" file="R_shin.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="R_knee_servo" file="R_knee_servo.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="R_ankle_servo" file="R_ankle_servo.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="R_foot" file="R_foot.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="R_ankle_horn" file="R_ankle_horn.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="R_ankle_horn_screws" file="R_ankle_horn_screws.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+  <worldbody>
+    <light name="sun" pos="0.3 -0.4 1.2" dir="-0.3 0.4 -1" diffuse="0.7 0.7 0.7" castshadow="true"/>
+    <geom name="floor" type="plane" size="3 3 0.05" material="grid" contype="1" conaffinity="2" friction="1 0.02 0.0001" condim="4"/>
+    <body name="body" pos="0 0 0.0005">
+      <freejoint name="root"/>
+      <inertial pos="-0.001896 -0.000694 0.094506" mass="0.138305" fullinertia="7.3593252e-05 7.1415039e-05 9.8202466e-05 5.72035e-07 -2.481426e-06 3.39351e-07"/>
+      <geom class="look" mesh="deck" material="c0"/>
+      <geom class="look" mesh="riser_post_1" material="c1"/>
+      <geom class="look" mesh="riser_post_2" material="c1"/>
+      <geom class="look" mesh="riser_post_3" material="c1"/>
+      <geom class="look" mesh="riser_post_4" material="c1"/>
+      <geom class="look" mesh="riser_tray" material="c1"/>
+      <geom class="look" mesh="riser_screws" material="c2"/>
+      <geom class="look" mesh="battery_frame" material="c1"/>
+      <geom class="look" mesh="protoboard" material="c3"/>
+      <geom class="look" mesh="mpu" material="c4"/>
+      <geom class="look" mesh="servo_header" material="c5"/>
+      <geom class="look" mesh="capacitor" material="c5"/>
+      <geom class="look" mesh="battery" material="c6"/>
+      <geom class="look" mesh="esp32" material="c7"/>
+      <geom class="look" mesh="boost" material="c5"/>
+      <geom class="look" mesh="L_hip_bracket" material="c8"/>
+      <geom class="look" mesh="L_hip_servo" material="c4"/>
+      <geom class="look" mesh="R_hip_bracket" material="c8"/>
+      <geom class="look" mesh="R_hip_servo" material="c4"/>
+      <geom name="body_hull" class="hull" pos="0 0 0.09635" size="0.04 0.046 0.02915"/>
+      <site name="imu" pos="-0.003 0.015 0.113" size="0.004" rgba="0.2 0.5 1 1" group="2"/>
+      <camera name="side" pos="0.05 -0.45 0.12" xyaxes="1 0 0 0 0.26 0.97" mode="trackcom"/>
+      <camera name="front" pos="0.45 0 0.12" xyaxes="0 1 0 -0.26 0 0.97" mode="trackcom"/>
+      <body name="L_thigh" pos="0 0.0115 0.076">
+        <joint name="lh" class="servo" axis="0 -1 0" range="-0.663225 1.0472"/>
+        <inertial pos="0 0.011877 -0.02" mass="0.005173" fullinertia="2.208908e-06 7.28685e-07 1.638578e-06 -0 0 -0"/>
+        <geom class="look" mesh="L_thigh" material="c9"/>
+        <geom class="look" mesh="L_hip_horn" material="c10"/>
+        <geom class="look" mesh="L_hip_horn_screws" material="c2"/>
+        <geom class="look" mesh="L_knee_horn" material="c10"/>
+        <geom class="look" mesh="L_knee_horn_screws" material="c2"/>
+        <geom name="L_thigh_hull" class="hull" pos="0 0.0132 -0.02" size="0.0065 0.0217 0.0265"/>
+        <body name="L_shin" pos="0 0 -0.04">
+          <joint name="lk" class="servo" axis="0 1 0" range="-0.663225 1.48353"/>
+          <inertial pos="0.002861 0.009688 -0.007758" mass="0.025707" fullinertia="3.30132e-06 3.802777e-06 3.578634e-06 -5.6734e-08 -3.67948e-07 -3.78587e-07"/>
+          <geom class="look" mesh="L_shin" material="c8"/>
+          <geom class="look" mesh="L_knee_servo" material="c4"/>
+          <geom class="look" mesh="L_ankle_servo" material="c4"/>
+          <geom name="L_shin_hull" class="hull" pos="0.00315 0.00925 -0.0075" size="0.01935 0.01775 0.0163"/>
+          <body name="L_foot" pos="0 0.0033 -0.015">
+            <joint name="la" class="servo" axis="1 0 0" range="-0.314159 0.436332"/>
+            <joint name="la_play" axis="1 0 0" range="-0.0872665 0.0872665" damping="0.002" armature="1e-06"/>
+            <inertial pos="0.000306 0.007979 -0.017456" mass="0.011257" fullinertia="1.789031e-06 6.348156e-06 7.494199e-06 2.7508e-08 -7.0793e-08 1.83589e-07"/>
+            <geom class="look" mesh="L_foot" material="c9"/>
+            <geom class="look" mesh="L_ankle_horn" material="c10"/>
+            <geom class="look" mesh="L_ankle_horn_screws" material="c2"/>
+            <geom name="L_sole" class="sole" pos="0 0.0097 -0.0195" size="0.04 0.0205 0.0015"/>
+            <site name="L_sole" type="box" pos="0 0.0097 -0.0195" size="0.041 0.0215 0.0045" rgba="0 0 0 0" group="4"/>
+          </body>
+        </body>
+      </body>
+      <body name="R_thigh" pos="0 -0.0115 0.076">
+        <joint name="rh" class="servo" axis="0 -1 0" range="-0.663225 1.0472"/>
+        <inertial pos="0 -0.011877 -0.02" mass="0.005173" fullinertia="2.208908e-06 7.28685e-07 1.638578e-06 0 0 0"/>
+        <geom class="look" mesh="R_thigh" material="c9"/>
+        <geom class="look" mesh="R_hip_horn" material="c10"/>
+        <geom class="look" mesh="R_hip_horn_screws" material="c2"/>
+        <geom class="look" mesh="R_knee_horn" material="c10"/>
+        <geom class="look" mesh="R_knee_horn_screws" material="c2"/>
+        <geom name="R_thigh_hull" class="hull" pos="0 -0.0132 -0.02" size="0.0065 0.0217 0.0265"/>
+        <body name="R_shin" pos="0 0 -0.04">
+          <joint name="rk" class="servo" axis="0 1 0" range="-0.663225 1.48353"/>
+          <inertial pos="0.002861 -0.009688 -0.007758" mass="0.025707" fullinertia="3.30132e-06 3.802777e-06 3.578634e-06 5.6734e-08 -3.67948e-07 3.78587e-07"/>
+          <geom class="look" mesh="R_shin" material="c8"/>
+          <geom class="look" mesh="R_knee_servo" material="c4"/>
+          <geom class="look" mesh="R_ankle_servo" material="c4"/>
+          <geom name="R_shin_hull" class="hull" pos="0.00315 -0.00925 -0.0075" size="0.01935 0.01775 0.0163"/>
+          <body name="R_foot" pos="0 -0.0033 -0.015">
+            <joint name="ra" class="servo" axis="-1 0 0" range="-0.314159 0.436332"/>
+            <joint name="ra_play" axis="-1 0 0" range="-0.0872665 0.0872665" damping="0.002" armature="1e-06"/>
+            <inertial pos="0.000306 -0.007979 -0.017456" mass="0.011257" fullinertia="1.789031e-06 6.348156e-06 7.494199e-06 -2.7508e-08 -7.0793e-08 -1.83589e-07"/>
+            <geom class="look" mesh="R_foot" material="c9"/>
+            <geom class="look" mesh="R_ankle_horn" material="c10"/>
+            <geom class="look" mesh="R_ankle_horn_screws" material="c2"/>
+            <geom name="R_sole" class="sole" pos="0 -0.0097 -0.0195" size="0.04 0.0205 0.0015"/>
+            <site name="R_sole" type="box" pos="0 -0.0097 -0.0195" size="0.041 0.0215 0.0045" rgba="0 0 0 0" group="4"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="lh" joint="lh" class="servo" ctrlrange="-0.663225 1.0472"/>
+    <position name="lk" joint="lk" class="servo" ctrlrange="-0.663225 1.48353"/>
+    <position name="la" joint="la" class="servo" ctrlrange="-0.314159 0.436332"/>
+    <position name="rh" joint="rh" class="servo" ctrlrange="-0.663225 1.0472"/>
+    <position name="rk" joint="rk" class="servo" ctrlrange="-0.663225 1.48353"/>
+    <position name="ra" joint="ra" class="servo" ctrlrange="-0.314159 0.436332"/>
+  </actuator>
+  <sensor>
+    <accelerometer name="imu_acc" site="imu"/>
+    <gyro name="imu_gyro" site="imu"/>
+    <framequat name="body_quat" objtype="site" objname="imu"/>
+    <framepos name="body_pos" objtype="body" objname="body"/>
+    <framelinvel name="body_vel" objtype="body" objname="body"/>
+    <jointpos name="lh_pos" joint="lh"/>
+    <jointpos name="lk_pos" joint="lk"/>
+    <jointpos name="la_pos" joint="la"/>
+    <jointpos name="rh_pos" joint="rh"/>
+    <jointpos name="rk_pos" joint="rk"/>
+    <jointpos name="ra_pos" joint="ra"/>
+    <actuatorfrc name="lh_torque" actuator="lh"/>
+    <actuatorfrc name="lk_torque" actuator="lk"/>
+    <actuatorfrc name="la_torque" actuator="la"/>
+    <actuatorfrc name="rh_torque" actuator="rh"/>
+    <actuatorfrc name="rk_torque" actuator="rk"/>
+    <actuatorfrc name="ra_torque" actuator="ra"/>
+    <touch name="L_touch" site="L_sole"/>
+    <touch name="R_touch" site="R_sole"/>
+  </sensor>
+  <custom>
+    <numeric name="servo_dir" data="-1 -1 -1 1 1 1"/>
+    <numeric name="servo_trim_us" data="0 0 0 0 0 0"/>
+    <numeric name="servo_gain_us_per_deg" data="10 10 10 10 10 10"/>
+    <numeric name="servo_pin" data="4 5 6 7 15 16"/>
+    <numeric name="servo_confirmed" data="1 1 1 1 1 1"/>
+    <numeric name="fold_max_deg" data="85"/>
+    <numeric name="stand_pitch_roll_deg" data="0 0"/>
+    <numeric name="servo_model" data="0.18 3 0.75 0.0001 0.004"/>
+    <numeric name="ankle_play_deg" data="5"/>
+    <text name="joint_order" data="lh lk la rh rk ra"/>
+    <text name="pulse" data="us = 1500 + trim + dir * gain * degrees"/>
+  </custom>
+  <keyframe>
+    <key name="stand" qpos="0 0 0.0005 1 0 0 0 0 0 0 0 0 0 0 0" ctrl="0 0 0 0 0 0"/>
+  </keyframe>
+</mujoco>

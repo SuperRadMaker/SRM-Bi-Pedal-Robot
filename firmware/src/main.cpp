@@ -2,7 +2,7 @@
 // ESP32-WROVER-B (board.h has the pins of each; the PlatformIO environment picks the board).
 //
 // It replaces the earlier single-leg tester, IMU test and setup sketches: everything they did is in
-// here, for both legs at once. A desktop panel (the "Biped Suite", not part of this repository) can
+// here, for both legs at once. The desktop panel (the "Biped Suite", ../../panel) can
 // drive it over USB or WiFi using the "@" lines below, but a plain serial monitor is enough.
 // Every servo stays limp at power-up; the MPU measures its gyro for 2 s first, so let the robot
 // sit still when switching on.
@@ -222,7 +222,7 @@ void setup() {
   walk::init();
   help();
   wifiLink::begin();   // after the gyro has measured itself: the radio starting up is a current spike
-  con.println("all servos limp. c centres them; a desktop panel says ui on.");
+  con.println("all servos limp. c centres them; the Biped Suite panel says ui on.");
 }
 
 void loop() {
