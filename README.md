@@ -81,3 +81,8 @@ tutorial covers the power wiring and the pins to stay away from on the S3.
    yours: run `unok`, zero the trims and follow the calibration steps in [`firmware/README.md`](firmware/README.md).
 
 Lift the robot off the table the first time you power the servos.
+
+## License
+
+Everything in this repository (the firmware, the STL and STEP models and the images) is open source under the
+[MIT License](LICENSE). Build it, change it and share it, commercially or not; just keep the license notice with it.
