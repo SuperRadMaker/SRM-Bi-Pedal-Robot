@@ -1,0 +1,7 @@
+# Tested with Python 3.12
+build123d==0.13.0
+
+# Optional: renders and web models
+# numpy
+# trimesh
+# Pillow

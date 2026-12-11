@@ -15,6 +15,7 @@ https://superradmaker.com/tutorials/bipedal-robot/
 | [`firmware/`](firmware/) | PlatformIO project for the ESP32-S3. Servo driver with speed limits and joint guards, calibration kept in flash, IMU, two gaits with gyro heading hold, serial command interface. Its [README](firmware/README.md) is the full flashing and calibration guide. |
 | [`stl/`](stl/) | Every printed part, already in print orientation. |
 | [`step/`](step/) | The same parts as STEP files for any CAD program, plus the full assembly and the SG90 model used to fit them. |
+| [`cad/`](cad/) | The parametric CAD in Python ([build123d](https://github.com/gumyr/build123d)). Every part comes from the numbers in `params.py`; change one, run `cad/build.py`, and every STL and STEP file is rebuilt and fit-checked. See its [README](cad/README.md). |
 | [`images/`](images/) | Renders of the assembly, the print plate and the details. |
 
 The firmware has **no WiFi names, passwords or keys in it**. WiFi is optional and off until you give it your own
@@ -44,7 +45,8 @@ best on a smooth table. It's a work in progress, and improvements are welcome.
 
 ## Printing
 
-PLA or PETG, 0.2 mm layers, 3 walls, 30 percent infill, no supports. Print the horns on their own at 0.12 mm layers
+PLA or PETG, 0.2 mm layers, 3 walls, 30 percent infill, no supports. If a fit is off for your servos, the
+[CAD README](cad/README.md#adjusting-to-your-parts) says which number to change. Print the horns on their own at 0.12 mm layers
 or finer with 100 percent infill and slow outer walls. A 180 x 185 mm bed takes the whole robot on one plate
 (`biped_all_parts.stl`).
 
@@ -55,7 +57,7 @@ or finer with 100 percent infill and slow outer walls. A 180 x 185 mm bed takes 
 | `hip_L.stl`, `hip_R.stl` | 1 each | Top plate on the bed. |
 | `thigh.stl` | 2 | The same part fits both legs. |
 | `shin_L.stl`, `shin_R.stl` | 1 each | Hold the knee and ankle servos. |
-| `foot_L.stl`, `foot_R.stl` | 1 each | 90 x 80 mm soles. |
+| `foot_L.stl`, `foot_R.stl` | 1 each | 80 x 41 mm soles. |
 | `horn.stl` or `horns_x6.stl` | 6 | Printed servo horns. |
 | `riser_set.stl` | 1 | Tray and four posts (also as `riser_tray.stl` and `riser_post.stl`). |
 | `battery_frame.stl` | 1 | Upside down, nubs up. |
@@ -84,5 +86,5 @@ Lift the robot off the table the first time you power the servos.
 
 ## License
 
-Everything in this repository (the firmware, the STL and STEP models and the images) is open source under the
+Everything in this repository (the firmware, the CAD source, the STL and STEP models and the images) is open source under the
 [MIT License](LICENSE). Build it, change it and share it, commercially or not; just keep the license notice with it.

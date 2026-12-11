@@ -1,0 +1,52 @@
+{
+ "battery": "LiPo 3.7 V 2000 mAh",
+ "battery_frame": {"text": "Battery frame", "near": [33, -20, 94]},
+ "deck": {
+  "text": "Deck, M3 pegboard",
+  "near": [
+   30,
+   -38,
+   89.4
+  ]
+ },
+ "R_hip_bracket": "Hip bracket",
+ "R_shin": {
+  "text": "Shin",
+  "near": [
+   18,
+   -27,
+   36
+  ]
+ },
+ "R_foot": {
+  "text": "Foot",
+  "near": [
+   36,
+   -30,
+   3
+  ]
+ },
+ "esp32": "ESP32-S3 N16R8",
+ "L_hip_servo": "Hip servo (pitch)",
+ "L_thigh": "Thigh yoke",
+ "L_knee_servo": "Knee servo (pitch)",
+ "L_ankle_servo": "Foot servo (roll)",
+ "L_hip_horn_screws": "Horn screws, 2 x M2",
+ "protoboard": {
+  "text": "50 x 70 protoboard",
+  "near": [
+   -30,
+   -20,
+   109
+  ]
+ },
+ "riser_tray": {
+  "text": "Riser tray",
+  "near": [
+   37,
+   -20,
+   102
+  ]
+ },
+ "riser_post_4": "Riser post"
+}
