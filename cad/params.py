@@ -155,7 +155,7 @@ UPR_F_X1 = UPR_F_X0 + HORN_PLATE
 UPR_R_X1 = ARW_X0 - GAP            # rear upright (pivot side)
 UPR_R_X0 = UPR_R_X1 - PLATE
 FOOT_X0, FOOT_X1 = -40.0, 40.0   # robot frame (after the flip)
-FOOT_GAP = 8.0       # between the two feet
+FOOT_GAP = 40.0      # between the two feet
 FOOT_W = 41.0
 FOOT_R = 6.0
 
