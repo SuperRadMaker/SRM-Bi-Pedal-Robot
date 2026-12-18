@@ -108,7 +108,7 @@ ANKLE_H = 18.0       # ankle axis above the top of the foot plate
 FOOT_T = 3.0
 HIP_DROP = 8.0       # hip axis below the underside of the hip bracket's top plate
 DECK_T = 3.0
-LEG_GAP = 6.0        # clear space between the two legs at the centreline
+LEG_GAP = 38.0       # clear space between the two legs at the centreline
 BRIDGE_T = 4.0       # thigh yoke cross bar
 
 # Leg-local Y stations
@@ -170,7 +170,7 @@ BRACKET_T = 2.4                    # top plate
 POST = 7.0                         # square screw posts under the top plate
 POST_DEPTH = 6.5                   # short enough to clear the swinging yoke
 MOUNT_X = (-24.0, 16.0)            # robot frame, on the peg grid
-MOUNT_Y = (8.0, 24.0)
+MOUNT_Y = (24.0, 40.0)
 
 # Deck: plain pegboard, M3 clearance holes on an 8 mm grid
 DECK_Z0 = HIP_Z + HIP_DROP + BRACKET_T   # 86.4
