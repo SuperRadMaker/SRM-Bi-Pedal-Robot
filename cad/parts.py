@@ -1,6 +1,7 @@
 """Printed parts. Leg parts are modelled for the LEFT leg in the leg-local
 frame (see params.py) in the neutral, straight-leg pose."""
 import math
+from pathlib import Path
 
 from build123d import Align, Cone, Plane, Pos, RectangleRounded, Rot, extrude
 
@@ -205,8 +206,25 @@ def spline_test():
 def hip_bracket():
     """Left hip servo cradle, leg-local. Four posts take M3 screws from the deck.
 
-    Prints upside down (top plate on the bed) with no supports.
+    Prints upside down (top plate on the bed) with no supports. With P.HIP_BRACKET_STL set, the
+    printed mesh in that file (print orientation, top plate on the bed) stands in for it, placed
+    where the parametric one would be.
     """
+    if P.HIP_BRACKET_STL:
+        return _hip_from_stl(Path(__file__).resolve().parent / P.HIP_BRACKET_STL)
+    return _hip_bracket_parametric()
+
+
+def _hip_from_stl(path):
+    from build123d import Mesher
+    mesh = Mesher().read(str(path))[0]
+    ref = Rot(180, 0, 0) * _hip_bracket_parametric()       # as it prints
+    a, b = ref.bounding_box(), mesh.bounding_box()
+    mesh = Pos(a.min.X - b.min.X, a.min.Y - b.min.Y, a.min.Z - b.min.Z) * mesh
+    return Rot(180, 0, 0) * mesh
+
+
+def _hip_bracket_parametric():
     top = P.HIP_DROP
     part = _pitch_tab_wall(0, -(P.WIN_Z + P.STRIP), top)
     part += _pitch_pivot_wall(0, top)

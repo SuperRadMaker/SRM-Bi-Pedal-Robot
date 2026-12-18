@@ -209,7 +209,7 @@ def mass_report():
     rows, m_tot, mx, my, mz = [], 0.0, 0.0, 0.0, 0.0
     fixed = {"battery": P.BATTERY_MASS, "esp32": P.ESP32_MASS, "boost": P.BOOST_MASS,
              "protoboard": P.BOARD_MASS, "mpu": P.MPU[2], "servo_header": P.SERVO_HEADER[2],
-             "capacitor": P.CAP[2]}
+             "capacitor": P.CAP[2], "switch": P.SWITCH_MASS}
     for name, s, _, _ in items:
         base = name.split("_", 1)[-1]
         if base.endswith(("horn", "screws")):

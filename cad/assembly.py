@@ -94,6 +94,7 @@ def payload_items():
     (ux, uy), (ul, uw, uh), _ = P.MPU
     (hx, hy), (hl, hw, hh), _ = P.SERVO_HEADER
     (cx, cy), (cd, ch), _ = P.CAP
+    sx, sy, sz = P.SWITCH
     return [
         ("protoboard", box(-P.BOARD[0] / 2, P.BOARD[0] / 2, -P.BOARD[1] / 2, P.BOARD[1] / 2, zb, zt),
          BOARD_GREEN, "body"),
@@ -109,9 +110,29 @@ def payload_items():
                       zt + P.ESP32_LIFT, zt + P.ESP32_LIFT + ez),
          GREEN, "body"),
         ("boost", box(P.BOOST_POS[0] - mx / 2, P.BOOST_POS[0] + mx / 2,
-                      P.BOOST_POS[1] - my / 2, P.BOOST_POS[1] + my / 2, z, z + mz),
+                      P.BOOST_POS[1] - my / 2, P.BOOST_POS[1] + my / 2, zt, zt + mz),
          DARK, "body"),
-    ]
+        ("switch", box(-P.BOARD[0] / 2 - P.BOARD_FIT - sx, -P.BOARD[0] / 2 - P.BOARD_FIT, P.SWITCH_Y - sy / 2, P.SWITCH_Y + sy / 2,
+                       zb - P.BOARD_LIFT, zb - P.BOARD_LIFT + sz),   # stands on the tray's rim
+         DARK, "body"),
+    ] + clip_items()
+
+
+def clip_items():
+    """The servo-lead clips over the two front cable notches: a bridge on the deck with a comb of
+    fingers standing up, the leads dropping through the notch between them."""
+    cl, cw, fh, fw = P.CLIP
+    z = P.DECK_Z1
+    out = []
+    for s, side in ((1, "L"), (-1, "R")):
+        x1, x0 = P.DECK_X1, P.DECK_X1 - cl
+        y0, y1 = s * P.NOTCH_Y - cw / 2, s * P.NOTCH_Y + cw / 2
+        c = box(x0, x1, y0, y1, z, z + 1.5)
+        for i in range(P.CLIP_FINGERS):
+            y = y0 + fw / 2 + i * (cw - fw) / (P.CLIP_FINGERS - 1)
+            c += box(x1 - 3, x1, y - fw / 2, y + fw / 2, z, z + fh)
+        out.append((f"cable_clip_{side}", c, RISER, "body"))
+    return out
 
 
 def riser_screws():

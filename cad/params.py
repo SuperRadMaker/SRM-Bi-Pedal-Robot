@@ -223,15 +223,21 @@ BATTERY_MASS = 40.0                # g (estimate for a 2000 mAh pouch cell)
 BATTERY_X = -3.0
 ESP32 = (57.0, 28.0, 8.0)          # common 44-pin ESP32-S3 N16R8 dev board
 ESP32_MASS = 10.0
-ESP32_POS = (2.0, -9.0)            # on the protoboard, USB ends toward the front
+ESP32_POS = (4.0, 0.0)             # on the protoboard, centred across it, USB ends toward the front (as built)
 ESP32_LIFT = 8.5                   # in female headers
 BOARD_MASS = 10.5
 # suggested layout of the rest of the protoboard: centre (x, y), size, mass
-MPU = ((-3.0, 15.0), (21.0, 16.0, 3.0), 2.0)          # GY-521
-SERVO_HEADER = ((20.0, 15.0), (15.3, 7.7, 8.5), 2.0)  # 6 servos x 3 pins
-CAP = ((-24.0, 15.0), (10.0, 16.0), 2.0)              # 1000 uF 10 V: diameter, height
-BOOST = (25.0, 16.0, 4.0)          # IP5306-type USB-C charge/boost board
+MPU = ((0.0, -18.0), (21.0, 16.0, 3.0), 2.0)          # GY-521, right edge, pins toward the ESP32 (as built)
+SERVO_HEADER = ((2.0, 19.5), (23.0, 5.1, 8.5), 2.0)   # 6 servos x 3 pins, left edge beside the ESP32 (as built)
+CAP = ((26.0, 19.5), (10.0, 16.0), 2.0)               # 1000 uF 16 V: diameter, height; front left corner (as built)
+BOOST = (16.0, 22.0, 4.0)          # IP5306-type USB-C charge/boost board, along X, along Y, thick
 BOOST_MASS = 3.0
-BOOST_POS = (0.0, -32.0)
+BOOST_POS = (27.0, 0.0)            # on the protoboard under the ESP32's USB end, its USB-C at the front edge (as built)
+SWITCH = (4.0, 22.0, 10.0)         # slide power switch on the protoboard's rear edge: out from the edge, along Y, tall
+SWITCH_Y = -5.0
+SWITCH_MASS = 1.0
+CLIP = (7.0, 20.0, 9.0, 2.0)       # servo-lead clip over each front cable notch: along X, along Y, finger height, finger width
+CLIP_FINGERS = 4
+HIP_BRACKET_STL = "hip_thick_L.stl"  # the thicker left hip (print orientation, as printed); '' for the parametric one
 
 PRINT_DENSITY = 0.95               # g/cm^3, PLA at walls-heavy infill

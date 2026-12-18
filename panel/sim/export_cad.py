@@ -77,7 +77,7 @@ def main():
 
     fixed = {"battery": P.BATTERY_MASS, "esp32": P.ESP32_MASS, "boost": P.BOOST_MASS,
              "protoboard": P.BOARD_MASS, "mpu": P.MPU[2], "servo_header": P.SERVO_HEADER[2],
-             "capacitor": P.CAP[2]}
+             "capacitor": P.CAP[2], "switch": P.SWITCH_MASS}
 
     groups = {g: {"mass": 0.0, "parts": [], "mc": [0.0, 0.0, 0.0], "items": []} for g in origin}
     for name, solid, colour, group in robot():
