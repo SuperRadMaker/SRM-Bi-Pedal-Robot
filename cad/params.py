@@ -169,7 +169,7 @@ FOOT_Y1 = FOOT_Y0 + FOOT_W
 BRACKET_T = 2.4                    # top plate
 POST = 7.0                         # square screw posts under the top plate
 POST_DEPTH = 6.5                   # short enough to clear the swinging yoke
-MOUNT_X = (-24.0, 16.0)            # robot frame, on the peg grid
+MOUNT_X = (-24.0, 16.0)            # robot frame, on the peg grid (the parametric bracket; see MOUNT_POINTS)
 MOUNT_Y = (24.0, 40.0)
 
 # Deck: plain pegboard, M3 clearance holes on an 8 mm grid
@@ -239,5 +239,19 @@ SWITCH_MASS = 1.0
 CLIP = (7.0, 20.0, 9.0, 2.0)       # servo-lead clip over each front cable notch: along X, along Y, finger height, finger width
 CLIP_FINGERS = 4
 HIP_BRACKET_STL = "hip_thick_L.stl"  # the thicker left hip (print orientation, as printed); '' for the parametric one
+
+# The hip bracket's deck screws (x, y on the left side, robot frame), and how far the legs sit forward of the
+# deck's middle. X is forward, and the USB end is the robot's BACK: the MPU's forward (its +Y arrow) points away
+# from it, and the ankle horns, at the heels, are on its side. Everything on the body (deck, battery, electronics,
+# clips) is laid out above with the USB end at +X, so assembly.py turns it half a turn (BODY_TURN) onto the legs.
+# The thicker hip centres its servo between its two outer screws so a nut fits on both, which puts the shaft,
+# and the whole leg, 5.35 mm toward the USB end: behind the deck's middle.
+BODY_TURN = 180.0
+if HIP_BRACKET_STL:
+    MOUNT_POINTS = ((24.0, MOUNT_Y[0]), (-16.0, MOUNT_Y[0]), (24.0, MOUNT_Y[1]), (-24.0, MOUNT_Y[1]))
+    HIP_FORE = SV_CX - (-24.0 + 24.0) / 2
+else:
+    MOUNT_POINTS = tuple((-x, y) for x in MOUNT_X for y in MOUNT_Y)
+    HIP_FORE = 0.0
 
 PRINT_DENSITY = 0.95               # g/cm^3, PLA at walls-heavy infill

@@ -62,9 +62,9 @@ def main():
     def joints(side):
         s = 1 if side == "L" else -1
         return {
-            "hip": (0.0, s * P.Y_OFF, P.HIP_Z),
-            "knee": (0.0, s * P.Y_OFF, P.HIP_Z + parts.Z_KNEE),
-            "ankle": (0.0, s * (P.Y_OFF + P.Y_A), P.HIP_Z + parts.Z_ANKLE),
+            "hip": (P.HIP_FORE, s * P.Y_OFF, P.HIP_Z),
+            "knee": (P.HIP_FORE, s * P.Y_OFF, P.HIP_Z + parts.Z_KNEE),
+            "ankle": (P.HIP_FORE, s * (P.Y_OFF + P.Y_A), P.HIP_Z + parts.Z_ANKLE),
         }
 
     # each body's frame sits on the joint that moves it; the body's own frame is the robot frame
@@ -157,7 +157,7 @@ def main():
         o = origin[f"{side}_foot"]
         y0, y1 = sorted((s * (P.Y_OFF + P.FOOT_Y0), s * (P.Y_OFF + P.FOOT_Y1)))
         report["bodies"][f"{side}_foot"]["sole_m"] = {
-            "centre": [round(((P.FOOT_X0 + P.FOOT_X1) / 2 - o[0]) / 1000, 6),
+            "centre": [round(((P.FOOT_X0 + P.FOOT_X1) / 2 + P.HIP_FORE - o[0]) / 1000, 6),
                        round(((y0 + y1) / 2 - o[1]) / 1000, 6),
                        round((P.FOOT_T / 2 - o[2]) / 1000, 6)],
             "half": [round((P.FOOT_X1 - P.FOOT_X0) / 2000, 6), round((y1 - y0) / 2000, 6),
@@ -167,7 +167,8 @@ def main():
 
     zt = P.DECK_Z1 + P.RISER_CLEAR + P.RISER_T + P.BOARD_LIFT + P.BOARD[2]
     (ux, uy), (_, _, uh), _ = P.MPU
-    report["imu_m"] = [round(ux / 1000, 6), round(uy / 1000, 6), round((zt + 2.5 + uh / 2) / 1000, 6)]
+    report["imu_m"] = [round(-ux / 1000, 6), round(-uy / 1000, 6),    # turned with the body (P.BODY_TURN)
+                       round((zt + 2.5 + uh / 2) / 1000, 6)]
     report["total_mass_kg"] = round(total / 1000, 6)
     report["com_m"] = [round(total_mc[a] / total / 1000, 6) for a in range(3)]
     report["joints"] = {

@@ -84,7 +84,7 @@
     <geom name="floor" type="plane" size="3 3 0.05" material="grid" contype="1" conaffinity="2" friction="1 0.02 0.0001" condim="4"/>
     <body name="body" pos="0 0 0.0005">
       <freejoint name="root"/>
-      <inertial pos="-0.000769 0.000259 0.09463" mass="0.142792" fullinertia="0.00010763623 7.8543756e-05 0.00013512028 -1.307464e-06 -5.664997e-06 -8.68455e-07"/>
+      <inertial pos="-0.000315 -0.000256 0.094465" mass="0.144535" fullinertia="0.0001108326 7.9480448e-05 0.00013850624 -1.267349e-06 2.937861e-06 8.74531e-07"/>
       <geom class="look" mesh="deck" material="c0"/>
       <geom class="look" mesh="riser_post_1" material="c1"/>
       <geom class="look" mesh="riser_post_2" material="c1"/>
@@ -107,13 +107,13 @@
       <geom class="look" mesh="L_hip_servo" material="c4"/>
       <geom class="look" mesh="R_hip_bracket" material="c8"/>
       <geom class="look" mesh="R_hip_servo" material="c4"/>
-      <geom name="body_hull" class="hull" pos="0 0 0.096313" size="0.04 0.0545 0.029187"/>
-      <site name="imu" pos="0 -0.018 0.113" size="0.004" rgba="0.2 0.5 1 1" group="2"/>
+      <geom name="body_hull" class="hull" pos="0 0 0.096337" size="0.04 0.0545 0.029163"/>
+      <site name="imu" pos="-0 0.018 0.113" size="0.004" rgba="0.2 0.5 1 1" group="2"/>
       <camera name="side" pos="0.05 -0.45 0.12" xyaxes="1 0 0 0 0.26 0.97" mode="trackcom"/>
       <camera name="front" pos="0.45 0 0.12" xyaxes="0 1 0 -0.26 0 0.97" mode="trackcom"/>
-      <body name="L_thigh" pos="0 0.0275 0.076">
+      <body name="L_thigh" pos="-0.00535 0.0275 0.076">
         <joint name="lh" class="servo" axis="0 -1 0" range="-0.663225 1.0472"/>
-        <inertial pos="0 0.011877 -0.02" mass="0.005173" fullinertia="2.208908e-06 7.28685e-07 1.638578e-06 0 0 -0"/>
+        <inertial pos="-0 0.011877 -0.02" mass="0.005173" fullinertia="2.208908e-06 7.28685e-07 1.638578e-06 0 -0 -0"/>
         <geom class="look" mesh="L_thigh" material="c9"/>
         <geom class="look" mesh="L_hip_horn" material="c10"/>
         <geom class="look" mesh="L_hip_horn_screws" material="c2"/>
@@ -139,9 +139,9 @@
           </body>
         </body>
       </body>
-      <body name="R_thigh" pos="0 -0.0275 0.076">
+      <body name="R_thigh" pos="-0.00535 -0.0275 0.076">
         <joint name="rh" class="servo" axis="0 -1 0" range="-0.663225 1.0472"/>
-        <inertial pos="0 -0.011877 -0.02" mass="0.005173" fullinertia="2.208908e-06 7.28685e-07 1.638578e-06 -0 0 0"/>
+        <inertial pos="-0 -0.011877 -0.02" mass="0.005173" fullinertia="2.208908e-06 7.28685e-07 1.638578e-06 -0 -0 0"/>
         <geom class="look" mesh="R_thigh" material="c9"/>
         <geom class="look" mesh="R_hip_horn" material="c10"/>
         <geom class="look" mesh="R_hip_horn_screws" material="c2"/>

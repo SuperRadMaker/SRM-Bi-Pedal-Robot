@@ -5,7 +5,7 @@ Joint angles are in degrees, zero = standing straight:
   knee  + folds the shin back (human-like flexion)
   ankle + rolls the sole to face outward (the body leans over that foot)
 """
-from build123d import Location, Plane, Pos
+from build123d import Location, Plane, Pos, Rot
 
 import params as P
 import parts
@@ -68,8 +68,8 @@ def leg_items(hip=0.0, knee=0.0, ankle=0.0, servo_kind="servo"):
         ("ankle", t_foot, (-P.X_B - P.Y_HORN_TOP, P.Y_A, za), (0, 0, -1), (-1, 0, 0), "foot"),
     ]
     items = [
-        ("hip_bracket", _part("hip_bracket"), GREY, "body"),
-        ("hip_servo", _pitch_servo(0, kind=k), BLUE, "body"),
+        ("hip_bracket", _part("hip_bracket").mirror(Plane.YZ), GREY, "body"),   # the other side's, turned round
+        ("hip_servo", _pitch_servo(0, long_end=1, kind=k), BLUE, "body"),
         ("thigh", t_thigh * _part("thigh"), ORANGE, "thigh"),
         ("shin", t_shin * _part("shin"), GREY, "shin"),
         ("knee_servo", t_shin * _pitch_servo(zk, long_end=1, kind=k), BLUE, "shin"),
@@ -164,10 +164,11 @@ def robot(left=(0, 0, 0), right=(0, 0, 0), stance=None, payload=True):
 
     stance="L" or "R" re-seats the robot so that foot is flat on the floor.
     """
-    place = Pos(0, P.Y_OFF, P.HIP_Z)
+    place = Pos(P.HIP_FORE, P.Y_OFF, P.HIP_Z)
     items = [("deck", _part("deck"), LIGHT, "body")] + riser_items()
     if payload:
         items += payload_items()
+    items = [(n, Rot(0, 0, P.BODY_TURN) * s, c, g) for n, s, c, g in items]     # the USB end to the back
     feet = {}
     for side, pose in (("L", left), ("R", right)):
         leg, t_foot = leg_items(*pose)

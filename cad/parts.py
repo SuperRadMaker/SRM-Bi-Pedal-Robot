@@ -208,7 +208,7 @@ def hip_bracket():
 
     Prints upside down (top plate on the bed) with no supports. With P.HIP_BRACKET_STL set, the
     printed mesh in that file (print orientation, top plate on the bed) stands in for it, placed
-    where the parametric one would be.
+    so its screws land on P.MOUNT_POINTS.
     """
     if P.HIP_BRACKET_STL:
         return _hip_from_stl(Path(__file__).resolve().parent / P.HIP_BRACKET_STL)
@@ -220,7 +220,8 @@ def _hip_from_stl(path):
     mesh = Mesher().read(str(path))[0]
     ref = Rot(180, 0, 0) * _hip_bracket_parametric()       # as it prints
     a, b = ref.bounding_box(), mesh.bounding_box()
-    mesh = Pos(a.min.X - b.min.X, a.min.Y - b.min.Y, a.min.Z - b.min.Z) * mesh
+    x0 = min(-x for x, _ in P.MOUNT_POINTS) + P.HIP_FORE - P.POST / 2 - 0.5      # the top plate's end, before the turn
+    mesh = Pos(x0 - b.min.X, a.min.Y - b.min.Y, a.min.Z - b.min.Z) * mesh
     return Rot(180, 0, 0) * mesh
 
 

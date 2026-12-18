@@ -156,14 +156,17 @@ def check_paths():
 def check_mounts():
     """Every hip bracket screw must land on an open peg hole in the deck."""
     from geom import cyl_z
-    d = parts.deck()
+    d = Rot(0, 0, P.BODY_TURN) * parts.deck()
     bad = []
-    for x in P.MOUNT_X:
-        for y in P.MOUNT_Y:
-            for sgn in (-1, 1):
-                pin = cyl_z(x, sgn * y, P.DECK_Z0 - 1, P.DECK_Z1 + 1, P.PEG_D / 2 - 0.1)
-                if overlap(pin, d) > TOL:
-                    bad.append((x, sgn * y))
+    hip = Pos(P.HIP_FORE, P.Y_OFF, P.HIP_Z) * parts.hip_bracket().mirror(Plane.YZ)
+    for x, y in P.MOUNT_POINTS:
+        for sgn in (-1, 1):
+            pin = cyl_z(x, sgn * y, P.DECK_Z0 - 1, P.DECK_Z1 + 1, P.PEG_D / 2 - 0.1)
+            if overlap(pin, d) > TOL:
+                bad.append((x, sgn * y))
+        # and on the bracket's own screw hole
+        if overlap(cyl_z(x, y, P.DECK_Z0 - P.BRACKET_T, P.DECK_Z0, P.PIVOT_PILOT_D / 2 - 0.1), hip) > TOL:
+            bad.append((x, y, "bracket"))
     return bad
 
 
@@ -180,8 +183,8 @@ def check_riser():
                                               else f"BLOCKED {pins}"))
     gap = _bb(solid["riser_tray"])[2] - _bb(solid["battery"])[5]
     out.append(f"battery top to tray      {gap:+.1f} mm with the battery flat on the deck")
-    x0, x1 = P.BATTERY_X - P.BATTERY[0] / 2, P.BATTERY_X + P.BATTERY[0] / 2
-    under = [(x, s * y) for x in P.MOUNT_X for y in P.MOUNT_Y for s in (-1, 1)
+    x0, x1 = -P.BATTERY_X - P.BATTERY[0] / 2, -P.BATTERY_X + P.BATTERY[0] / 2
+    under = [(x, s * y) for x, y in P.MOUNT_POINTS for s in (-1, 1)
              if x0 < x < x1 and y < P.BATTERY[1] / 2]
     out.append(f"hip bracket screws under the battery: {under}")
     for kind, h in (("countersunk, sunk flush", 0.0), ("button head", 1.65),
@@ -282,8 +285,8 @@ def report():
         w(f"  {n:16s} {v:6.1f}")
     w(f"  {'TOTAL':16s} {m:6.1f}")
     w(f"centre of mass       X {com[0]:+.1f}  Y {com[1]:+.1f}  Z {com[2]:.1f}")
-    foot_cx = (P.FOOT_X0 + P.FOOT_X1) / 2
-    w(f"foot centre X        {foot_cx:+.1f}  (foot spans {P.FOOT_X0:+.0f}..{P.FOOT_X1:+.0f})")
+    foot_cx = (P.FOOT_X0 + P.FOOT_X1) / 2 + P.HIP_FORE
+    w(f"foot centre X        {foot_cx:+.1f}  (foot spans {P.FOOT_X0 + P.HIP_FORE:+.1f}..{P.FOOT_X1 + P.HIP_FORE:+.1f})")
 
     # static numbers for the ankle-roll weight shift
     import math
